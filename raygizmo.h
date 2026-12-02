@@ -1,5 +1,5 @@
 // raygizmo - transform gizmos for raylib, single header
-// https://github.com/raygizmo/raygizmo
+// https://github.com/gabriel-aplok/raygizmo
 //
 // #define RAYGIZMO_IMPLEMENTATION in one translation unit before including this file.
 
