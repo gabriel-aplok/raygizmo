@@ -277,12 +277,17 @@ RgTransform RgTransformFromMatrix(Matrix m)
 
 Matrix RgTransformToMatrix(RgTransform t)
 {
-    // rotation then scale, translation kept in the last column raylib transforms with
+#if (RAYLIB_VERSION_MAJOR > 6) || (RAYLIB_VERSION_MAJOR == 6 && RAYLIB_VERSION_MINOR >= 2)
+    Matrix m = MatrixMultiply(MatrixScale(t.scale.x, t.scale.y, t.scale.z), QuaternionToMatrix(t.rotation));
+    return MatrixMultiply(m, MatrixTranslate(t.position.x, t.position.y, t.position.z));
+#else
+    // raylib 6.1 and older decompose rows, keep translation in the last column
     Matrix m = MatrixMultiply(QuaternionToMatrix(t.rotation), MatrixScale(t.scale.x, t.scale.y, t.scale.z));
     m.m12 = t.position.x;
     m.m13 = t.position.y;
     m.m14 = t.position.z;
     return m;
+#endif
 }
 
 bool RgIsDragging(const RgContext *ctx)
