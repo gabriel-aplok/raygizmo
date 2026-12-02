@@ -1,5 +1,7 @@
 # raygizmo
 
+[![ci](https://github.com/gabriel-aplok/raygizmo/actions/workflows/ci.yml/badge.svg)](https://github.com/gabriel-aplok/raygizmo/actions/workflows/ci.yml)
+
 Transform gizmos for raylib. One header file.
 
 Move, rotate, and scale objects with world or local axes, plane handles,
