@@ -30,8 +30,12 @@ jobs:
       - name: Build raylib 6.2 with SDL2
         run: |
           git clone --depth 1 --branch 6.2 https://github.com/raysan5/raylib.git /tmp/raylib
-          make -C /tmp/raylib/src PLATFORM=PLATFORM_DESKTOP_SDL -j"$(nproc)"
-          sudo make -C /tmp/raylib/src install PLATFORM=PLATFORM_DESKTOP_SDL
+          make -C /tmp/raylib/src PLATFORM=PLATFORM_DESKTOP_SDL \
+            SDL_INCLUDE_PATH=/usr/include/SDL2 \
+            SDL_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu -j"$(nproc)"
+          sudo make -C /tmp/raylib/src install PLATFORM=PLATFORM_DESKTOP_SDL \
+            SDL_INCLUDE_PATH=/usr/include/SDL2 \
+            SDL_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu
 
       - name: Build
         run: xmake
