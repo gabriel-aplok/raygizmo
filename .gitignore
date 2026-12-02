@@ -1,0 +1,13 @@
+build/
+.xmake/
+files/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+.vscode/
+.idea/
+.DS_Store
